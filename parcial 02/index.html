@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STUDY AI | Metodología de la Investigación · Sesiones 06–09</title>
+<style>
+:root{--navy:#172b4d;--blue:#28558a;--cyan:#25a6d2;--bg:#f3f6fa;--ink:#17243a;--muted:#68778d;--line:#dce4ee;--card:#fff;--green:#168568;--red:#b94b51;--gold:#a87318;--shadow:0 8px 28px rgba(25,45,75,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Segoe UI,Arial,sans-serif;line-height:1.55}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.top{background:linear-gradient(120deg,#142542,#28558a);color:#fff;padding:24px max(20px,calc((100vw - 1180px)/2));}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{font-size:13px;letter-spacing:.15em;font-weight:800}.tag{font-size:11px;border:1px solid #ffffff55;border-radius:30px;padding:5px 10px}
+.top h1{font-size:clamp(25px,4vw,39px);margin:20px 0 5px;line-height:1.12}.top p{color:#d6e3f2;margin:0;max-width:750px}
+.stats{display:flex;gap:30px;margin-top:20px;flex-wrap:wrap}.stats b{display:block;font-size:22px}.stats span{font-size:11px;color:#d6e3f2}
+.shell{max-width:1180px;margin:22px auto;padding:0 18px;display:grid;grid-template-columns:245px minmax(0,1fr);gap:18px}
+.sidebar,.main{min-width:0}.sidebox,.panel{background:var(--card);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}
+.sidebox{padding:15px;position:sticky;top:15px}.sidebox h3{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:3px 0 10px}
+.sessionbtn{width:100%;text-align:left;padding:11px 12px;border:1px solid transparent;background:transparent;border-radius:10px;color:var(--ink);margin:3px 0;font-weight:650;font-size:13px}
+.sessionbtn.active{background:#eaf1fa;border-color:#c9d9ec;color:var(--navy)}
+.sessionbtn small{display:block;font-size:11px;font-weight:400;color:var(--muted)}
+.side-sep{border:0;border-top:1px solid var(--line);margin:14px 0}
+.modulebtn{display:block;width:100%;text-align:left;background:transparent;border:0;border-radius:8px;padding:8px 10px;color:var(--muted);font-size:13px}
+.modulebtn.active,.modulebtn:hover{background:#f0f4f9;color:var(--navy);font-weight:650}
+.mainhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px;flex-wrap:wrap}
+.mainhead h2{font-size:22px;margin:0}.sub{color:var(--muted);font-size:13px;margin:2px 0 0}
+.panel{padding:20px;margin-bottom:14px}
+.panel h3{font-size:18px;margin:4px 0 10px;color:var(--navy)}
+.panel h4{font-size:15px;margin:15px 0 5px}
+.panel p{margin:7px 0;font-size:14px}
+.panel ul,.panel ol{padding-left:22px;font-size:14px}
+.panel li{margin:5px 0}
+.kicker{display:inline-block;background:#edf3fa;color:#315d8e;border-radius:30px;padding:4px 10px;font-size:11px;font-weight:700}
+.callout{background:#f0f5fa;border-left:4px solid var(--blue);padding:12px 14px;border-radius:8px;margin:12px 0;font-size:13px}
+.warning{background:#fff7e8;border-left:4px solid #d29a35;padding:12px 14px;border-radius:8px;margin:12px 0;font-size:13px}
+.good{background:#eaf6f1;border-left:4px solid var(--green);padding:12px 14px;border-radius:8px;margin:12px 0;font-size:13px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tile{border:1px solid var(--line);border-radius:11px;padding:13px;background:#fff}
+.tile b{display:block;color:var(--navy);font-size:14px}.tile span{font-size:12px;color:var(--muted)}
+.lesson{border:1px solid var(--line);border-radius:11px;margin:9px 0;overflow:hidden;background:#fff}
+.lesson summary{padding:13px 15px;cursor:pointer;font-weight:700;color:var(--navy);font-size:14px}
+.lesson .body{padding:0 16px 16px;font-size:14px}
+.example{background:#f5f7fa;border:1px solid #e5ebf2;padding:12px;border-radius:9px;font-size:13px;margin:9px 0}
+.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px;min-width:520px}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#edf3fa;color:var(--navy)}
+.primary{background:var(--navy);color:white;border:0;border-radius:9px;padding:10px 15px;font-size:13px;font-weight:700}
+.secondary{background:white;color:var(--navy);border:1px solid var(--line);border-radius:9px;padding:9px 13px;font-size:13px;font-weight:650}
+.primary:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.between{justify-content:space-between}
+.muted{color:var(--muted)}.small{font-size:12px}.hidden{display:none!important}
+.progress{height:8px;border-radius:20px;background:#e6ecf3;overflow:hidden}.progress>span{display:block;height:100%;background:var(--green);width:0}
+.option{display:block;border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin:7px 0;font-size:13px;cursor:pointer}
+.option:has(input:checked){border-color:#5b83b6;background:#f0f5fb}
+.feedback{background:#f0f4f8;border-radius:9px;padding:11px;margin-top:8px;font-size:13px}
+textarea,input[type=text],input[type=date],select{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px;background:#fff;color:var(--ink);font-size:13px}
+textarea{resize:vertical}
+.flash{min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:1px solid var(--line);border-radius:14px;padding:22px;background:linear-gradient(145deg,#f8fafc,#edf3fa)}
+.flash .q{font-size:20px;font-weight:750;color:var(--navy);margin:10px 0}
+.flash .a{font-size:14px;max-width:600px}
+.footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
+@media(max-width:800px){.shell{grid-template-columns:1fr}.sidebox{position:static}.sidebox .sessionlist{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.sessionbtn{font-size:12px;padding:9px}.sidebox h3{margin-top:8px}.grid3{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}}
+@media print{.sidebar,.top,.modulebar,.no-print{display:none!important}.shell{display:block;margin:0}.panel{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="toprow"><div class="brand">STUDY AI · TU PROFESOR PARTICULAR</div><span class="tag">METODOLOGÍA DE LA INVESTIGACIÓN</span></div>
+ <h1>Aprende. Practica. Domina.</h1>
+ <p>Biblioteca de estudio interactiva basada en los materiales originales de las sesiones 06, 07, 08 y 09 de la Universidad Autónoma de Ica.</p>
+ <div class="stats"><div><b>4</b><span>SESIONES</span></div><div><b>110</b><span>PÁGINAS PDF</span></div><div><b>3</b><span>EXÁMENES</span></div><div><b>ES</b><span>IDIOMA</span></div></div>
+</header>
+<div class="shell">
+<aside class="sidebar">
+ <div class="sidebox">
+  <h3>Biblioteca del curso</h3>
+  <div class="sessionlist">
+   <button class="sessionbtn" data-session="6">SESIÓN 06<small>Estilos de redacción</small></button>
+   <button class="sessionbtn active" data-session="7">SESIÓN 07<small>Normas de redacción</small></button>
+   <button class="sessionbtn" data-session="8">SESIÓN 08<small>Referencias bibliográficas</small></button>
+   <button class="sessionbtn" data-session="9">SESIÓN 09<small>Gestores bibliográficos</small></button>
+  </div>
+  <hr class="side-sep">
+  <h3>Herramientas de estudio</h3>
+  <div class="modulebar" id="modulebar">
+   <button class="modulebtn active" data-module="home">⌂ &nbsp; Inicio de sesión</button>
+   <button class="modulebtn" data-module="lessons">▤ &nbsp; Lecciones completas</button>
+   <button class="modulebtn" data-module="examples">✎ &nbsp; Ejemplos y práctica</button>
+   <button class="modulebtn" data-module="cards">▧ &nbsp; Flashcards</button>
+   <button class="modulebtn" data-module="quiz">✓ &nbsp; Examen interactivo</button>
+   <button class="modulebtn" data-module="assignment">▣ &nbsp; Trabajo académico</button>
+   <button class="modulebtn" data-module="progress">◷ &nbsp; Mi progreso</button>
+  </div>
+  <hr class="side-sep">
+  <div class="small muted">El progreso se guarda en este navegador mediante almacenamiento local.</div>
+ </div>
+</aside>
+<main class="main">
+ <div class="mainhead"><div><h2 id="pageTitle">Sesión 07 · Normas de redacción</h2><p class="sub" id="pageSub">Aprende las reglas que orientan la escritura académica y científica.</p></div><span class="kicker" id="sessionTag">34 PÁGINAS</span></div>
+ <div id="content"></div>
+</main>
+</div>
+<div class="footer">STUDY AI · Versión local 1.0 · Contenido basado en los PDF originales de las sesiones 06, 07, 08 y 09.</div>
+<script>
+const S={
+6:{
+name:"Estilos de redacción",pages:23,objective:"Conocer y manejar el método científico, trabajar con fuentes confiables y buscadores académicos, y aplicar estilos de redacción según el contexto con claridad, coherencia y cohesión.",product:"Redactar un texto breve aplicando distintos estilos de redacción según el contexto planteado. La evaluación formativa solicita un texto académico de dos páginas sobre un tema relacionado con la carrera profesional, con al menos cuatro fuentes bibliográficas y sus citas.",
+lessons:[
+["1. ¿Qué son los estilos de redacción?",`<p>Son las distintas maneras de escribir un texto, dependiendo de la finalidad, el público y el tipo de contenido.</p><p>La elección del estilo permite adaptar el lenguaje y la estructura del texto a la intención comunicativa, al público y al contexto.</p>`],
+["2. Tipos de estilos de redacción",`<div class="tile"><b>Estilo narrativo</b><span>Cuenta hechos o historias con personajes, espacio y tiempo. Relata hechos o experiencias en orden temporal.</span></div><div class="example"><b>Ejemplo de la sesión:</b> En el año 2023, durante la implementación del sistema de gestión de inventarios en la planta de producción, se presentaron diversos inconvenientes relacionados con el registro manual de materiales.</div><div class="tile"><b>Estilo descriptivo</b><span>Explica cómo es una persona, objeto o situación. Presenta sus características.</span></div><div class="example"><b>Ejemplo de la sesión:</b> El área de ensamble de la planta cuenta con seis estaciones de trabajo dispuestas en línea recta. Cada estación está equipada con una mesa ergonómica, herramientas neumáticas y un sistema de iluminación LED. Los operarios utilizan uniformes antiestáticos y guantes de protección.</div><div class="tile"><b>Estilo expositivo</b><span>Informa y explica conceptos o teorías de forma clara y objetiva. Su propósito es informar o enseñar.</span></div><div class="example"><b>Ejemplo de la sesión:</b> La hipertensión arterial se caracteriza por la elevación persistente de la presión arterial y constituye un importante problema de salud cardiovascular.</div><div class="tile"><b>Estilo argumentativo</b><span>Defiende una opinión con argumentos. Presenta una tesis o postura y utiliza argumentos y evidencias para defender una idea. Pretende convencer o persuadir.</span></div><div class="example"><b>Ejemplo de la sesión:</b> Es fundamental fortalecer la educación sanitaria, porque facilita que las personas comprendan la información sobre salud y adopten decisiones informadas para prevenir enfermedades.</div>`],
+["3. Características de una buena redacción",`<ul><li><b>Claridad:</b> las ideas son fáciles de entender. Ejemplo: “El lavado de manos previene infecciones intrahospitalarias”.</li><li><b>Precisión:</b> uso exacto del lenguaje. Ejemplo: “Administrar 500 mg de paracetamol cada 8 horas”.</li><li><b>Cohesión:</b> las frases están bien conectadas entre sí con nexos adecuados.</li><li><b>Coherencia:</b> las ideas tienen un orden lógico.</li><li><b>Corrección gramatical y ortográfica:</b> el texto respeta las reglas de escritura.</li></ul>`],
+["4. Elementos de la redacción",`<ul><li><b>Idea principal:</b> núcleo del texto.</li><li><b>Ideas secundarias:</b> apoyan y desarrollan la idea principal.</li><li><b>Organización textual:</b> orden de las ideas: inicio, desarrollo y cierre.</li><li><b>Lenguaje adecuado:</b> palabras apropiadas según el lector.</li></ul><div class="example"><b>Ejemplo de la diapositiva:</b> “La higiene de manos previene infecciones. El lavado con agua y jabón elimina suciedad y microorganismos”. La idea principal es que la higiene de manos previene infecciones; la idea secundaria explica cómo el lavado contribuye a ello.</div>`],
+["5. Principios de la redacción académica y científica",`<ol><li><b>Objetividad:</b> evitar juicios personales y subjetividades.</li><li><b>Rigor:</b> sustentar afirmaciones con datos, citas y referencias.</li><li><b>Claridad y precisión:</b> evitar ambigüedades y términos vagos.</li><li><b>Evidencia:</b> apoyar las afirmaciones con investigaciones, experimentos o teorías.</li><li><b>Impersonalidad:</b> uso de tercera persona o voz pasiva.</li><li><b>Normatividad:</b> respetar normas de citación y presentación (APA, MLA, Vancouver, etc.).</li></ol>`],
+["6. Características de la redacción formal",`<ul><li>Lenguaje impersonal y técnico.</li><li>Estructura lógica y ordenada.</li><li>Uso adecuado de la gramática y ortografía.</li><li>Evita modismos, jergas y expresiones coloquiales.</li></ul><div class="callout">La redacción formal busca comunicar el contenido con precisión y orden, sin recurrir a expresiones informales o subjetivas.</div>`],
+["7. Estructura de un texto académico",`<p>El ejemplo de la sesión organiza el texto en tres partes:</p><div class="tile"><b>Introducción</b><span>Presenta el tema y su importancia: el lavado de manos constituye una medida fundamental para prevenir infecciones asociadas a la atención sanitaria y proteger la salud de los pacientes.</span></div><div class="tile"><b>Desarrollo</b><span>Explica y sustenta la idea: la higiene adecuada de las manos contribuye a reducir la transmisión de microorganismos durante la atención sanitaria; su aplicación por parte del personal de salud es esencial para prevenir infecciones y mejorar la seguridad del paciente.</span></div><div class="tile"><b>Conclusión</b><span>Cierra la idea: promover la higiene de manos entre los profesionales de salud es fundamental para fortalecer la prevención de infecciones en los establecimientos sanitarios.</span></div><div class="example"><b>Referencia bibliográfica (Vancouver) mostrada en la diapositiva:</b><br>1. World Health Organization. WHO guidelines on hand hygiene in health care [Internet]. Geneva: World Health Organization; 2009. [Consultado el 8 de noviembre de 2026]. Disponible en: https://iris.who.int/handle/10665/44102</div>`]
+],
+examples:[
+["Identifica el estilo","En el año 2023, durante la implementación del sistema de gestión de inventarios, se presentaron inconvenientes relacionados con el registro manual de materiales.","Estilo narrativo: relata hechos ocurridos en un momento temporal."],
+["Identifica el estilo","El área de ensamble cuenta con seis estaciones de trabajo dispuestas en línea recta, cada una equipada con mesa ergonómica y herramientas neumáticas.","Estilo descriptivo: explica cómo es un espacio y enumera sus características."],
+["Identifica el estilo","La hipertensión arterial se caracteriza por la elevación persistente de la presión arterial.","Estilo expositivo: informa y explica un concepto de forma objetiva."],
+["Identifica el estilo","Es fundamental fortalecer la educación sanitaria porque permite adoptar decisiones informadas para prevenir enfermedades.","Estilo argumentativo: defiende una postura mediante una razón."],
+["Identifica el elemento","La higiene de manos previene infecciones.","Idea principal: constituye el núcleo del texto."],
+["Identifica el elemento","El lavado con agua y jabón elimina suciedad y microorganismos.","Idea secundaria: desarrolla o sustenta la idea principal."],
+["Identifica el principio","Las afirmaciones se sustentan con datos, citas y referencias.","Rigor: las afirmaciones deben tener sustento."],
+["Identifica la parte del texto","Promover la higiene de manos es fundamental para fortalecer la prevención de infecciones.","Conclusión: cierra el texto y refuerza la idea central."]
+],
+cards:[
+["¿Qué son los estilos de redacción?","Son distintas maneras de escribir según la finalidad, el público y el tipo de contenido."],
+["¿Cuáles son los cuatro estilos que presenta la sesión?","Narrativo, descriptivo, expositivo y argumentativo."],
+["¿Qué caracteriza al estilo narrativo?","Cuenta hechos o experiencias con personajes, espacio y tiempo, en orden temporal."],
+["¿Qué caracteriza al estilo descriptivo?","Explica cómo es una persona, objeto o situación."],
+["¿Qué caracteriza al estilo expositivo?","Informa y explica conceptos de forma clara y objetiva."],
+["¿Qué caracteriza al estilo argumentativo?","Defiende una opinión con argumentos y evidencias para convencer o persuadir."],
+["¿Qué significa claridad en la redacción?","Que las ideas sean fáciles de entender."],
+["¿Qué significa precisión?","Utilizar el lenguaje de manera exacta."],
+["¿Qué significa cohesión?","Que las frases estén conectadas entre sí mediante nexos adecuados."],
+["¿Qué significa coherencia?","Que las ideas sigan un orden lógico."],
+["¿Cuáles son los elementos de la redacción?","Idea principal, ideas secundarias, organización textual y lenguaje adecuado."],
+["¿Qué es la idea principal?","El núcleo del texto."],
+["¿Qué función tienen las ideas secundarias?","Apoyan y desarrollan la idea principal."],
+["¿Cuáles son los seis principios académicos y científicos?","Objetividad, rigor, claridad y precisión, evidencia, impersonalidad y normatividad."],
+["¿Qué significa objetividad?","Evitar juicios personales y subjetividades."],
+["¿Qué significa rigor?","Sustentar afirmaciones con datos, citas y referencias."],
+["¿Qué significa evidencia?","Apoyar afirmaciones con investigaciones, experimentos o teorías."],
+["¿Qué significa impersonalidad?","Utilizar la tercera persona o la voz pasiva."],
+["¿Qué caracteriza a la redacción formal?","Lenguaje impersonal y técnico, estructura lógica, corrección gramatical y ortográfica, y ausencia de modismos o jergas."],
+["¿Cuáles son las tres partes del texto académico del ejemplo?","Introducción, desarrollo y conclusión."]
+],
+quiz:[
+["¿De qué depende la elección del estilo de redacción?",["De la finalidad, el público y el tipo de contenido","Solo del número de páginas","Del tamaño de letra","Del nombre del autor"],0,"La diapositiva 8 define los estilos según finalidad, público y contenido."],
+["¿Qué estilo relata hechos o experiencias en orden temporal?",["Descriptivo","Narrativo","Expositivo","Argumentativo"],1,"El narrativo cuenta hechos e historias en el tiempo."],
+["¿Qué estilo explica cómo es una persona, objeto o situación?",["Argumentativo","Narrativo","Descriptivo","Expositivo"],2,"El descriptivo presenta características."],
+["¿Qué estilo informa y explica conceptos de forma clara y objetiva?",["Expositivo","Narrativo","Argumentativo","Descriptivo"],0,"El expositivo tiene el propósito de informar o enseñar."],
+["¿Qué estilo defiende una opinión con argumentos y evidencias?",["Descriptivo","Narrativo","Expositivo","Argumentativo"],3,"El argumentativo pretende convencer o persuadir."],
+["¿Qué característica consiste en conectar las frases mediante nexos adecuados?",["Coherencia","Cohesión","Precisión","Objetividad"],1,"La cohesión conecta las frases entre sí."],
+["¿Qué elemento es el núcleo del texto?",["Idea secundaria","Lenguaje adecuado","Idea principal","Cierre"],2,"La idea principal es el núcleo del texto."],
+["¿Qué principio exige sustentar afirmaciones con datos, citas y referencias?",["Rigor","Impersonalidad","Normatividad","Objetividad"],0,"La sesión define el rigor de esa manera."],
+["¿Qué principio evita juicios personales y subjetividades?",["Evidencia","Objetividad","Cohesión","Normatividad"],1,"Objetividad significa evitar juicios personales."],
+["¿Cuál es una característica de la redacción formal?",["Uso de jergas","Primera persona subjetiva","Lenguaje impersonal y técnico","Ideas desordenadas"],2,"La diapositiva 13 presenta el lenguaje impersonal y técnico."],
+["¿Cuáles son las partes del texto académico del ejemplo?",["Resumen, anexos y bibliografía","Introducción, desarrollo y conclusión","Título, índice y glosario","Problema, hipótesis y muestra"],1,"La diapositiva 14 desarrolla esas tres partes."],
+["¿Cuántas fuentes bibliográficas como mínimo solicita la actividad formativa?",["Una","Dos","Tres","Cuatro"],3,"La diapositiva 17 solicita incorporar al menos cuatro fuentes."]
+],
+task:"Redactar un texto académico de dos páginas sobre un tema relacionado con la carrera profesional. Debe identificar el estilo de redacción utilizado; aplicar claridad, coherencia, cohesión y precisión; respetar adecuación, estructura y organización de ideas; utilizar lenguaje formal, objetivo y académico; organizarse en introducción, desarrollo y conclusión; e incorporar al menos cuatro fuentes bibliográficas con sus citas. La actividad de aprendizaje también solicita redactar un texto breve aplicando distintos estilos según el contexto.",
+questions:["¿Cuál es la diferencia entre el estilo expositivo y el estilo argumentativo?","¿Por qué es importante evitar el uso de la primera persona en redacción científica?","¿Qué elementos garantizan la coherencia en un texto académico?","¿Qué diferencia existe entre claridad, precisión, cohesión y coherencia?"]
+},
+7:{
+name:"Normas de redacción",pages:34,objective:"Comprender y aplicar correctamente las normas de redacción e insertar citas directas e indirectas de manera adecuada.",product:"Redactar un texto breve aplicando distintos estilos de redacción según el contexto, demostrando claridad, coherencia y cohesión en la organización de las ideas.",
+lessons:[
+["1. ¿Qué son las normas de redacción?",`<p>Son principios y lineamientos que orientan la forma adecuada de escribir un texto académico o científico. Su finalidad es garantizar la claridad, coherencia, cohesión, precisión y corrección gramatical, así como el respeto por los derechos de autor mediante el uso correcto de fuentes de información.</p><p><b>En palabras sencillas:</b> son reglas que ayudan a presentar un trabajo académico de manera comprensible, ordenada y ética.</p>`],
+["2. Importancia de las normas de redacción",`<ul><li>Permiten comunicar ideas de manera clara y lógica.</li><li>Ayudan a estructurar textos con base científica.</li><li>Reflejan el pensamiento crítico y ético del autor.</li><li>Promueven el uso de un lenguaje objetivo y académico.</li></ul>`],
+["3. Estilos APA y Vancouver",`<div class="tablewrap"><table><tr><th>Característica</th><th>APA</th><th>Vancouver</th></tr><tr><td>Uso indicado</td><td>Ciencias Sociales y de la Salud.</td><td>Medicina y Ciencias Biomédicas.</td></tr><tr><td>Cita en el texto</td><td>Autor-fecha.</td><td>Números entre corchetes o superíndices.</td></tr><tr><td>Ejemplo</td><td>(Ramírez, 2022)</td><td>[4] o superíndice ⁴</td></tr><tr><td>Lista final</td><td>Referencias en orden alfabético.</td><td>Referencias numeradas según orden de aparición.</td></tr></table></div><div class="callout"><b>Para recordar:</b> APA identifica la cita con autor y año; Vancouver la identifica con un número.</div>`],
+["4. Plagio y autoplagio",`<p><b>Plagio:</b> presentar palabras, ideas o imágenes de otra persona como propias, sin reconocer el crédito que corresponde al autor.</p><p><b>Autoplagio:</b> presentar un trabajo propio previamente publicado como si fuera original. La sesión señala que esta práctica tampoco es ética.</p><div class="example"><b>Ejemplo de plagio:</b> copiar un párrafo de un artículo y colocarlo en el informe sin citarlo.</div><div class="example"><b>Ejemplo de autoplagio:</b> volver a presentar un trabajo propio publicado anteriormente como una producción nueva, sin reconocer su publicación previa.</div>`],
+["5. ¿Cómo evitar el plagio y autoplagio?",`<ul><li>Dar crédito a las fuentes consultadas.</li><li>Incluir la información del autor y la fecha, según el estilo utilizado.</li><li>Citar dentro del texto mediante citas directas o indirectas (paráfrasis).</li><li>En las citas directas, incluir también el número de página donde aparece el fragmento.</li></ul>`],
+["6. ¿Por qué es importante citar las fuentes?",`<ul><li><b>Evitar el plagio y respetar los derechos de autor.</b></li><li><b>Credibilidad:</b> demuestra seriedad y rigurosidad académica y científica.</li><li><b>Construcción de nuevo conocimiento:</b> permite identificar trabajos previos que sustentan las afirmaciones.</li></ul>`],
+["7. Diferencia entre cita y referencia",`<p><b>Cita:</b> cada vez que se utilizan ideas de otros autores, se debe dar crédito. Citar significa reconocer una idea, pensamiento o frase. Se encuentra dentro del texto e incluye datos para ubicar la fuente en la lista bibliográfica.</p><p><b>Referencia:</b> es el lugar o fuente de donde se tomó una idea, frase o dato. Proporciona la información necesaria para localizar el documento utilizado.</p><div class="callout">Cita = reconocimiento dentro del texto. Referencia = datos para localizar la fuente.</div>`],
+["8. Fuentes de información",`<ul><li>Libros.</li><li>Artículos de revista.</li><li>Tesis.</li><li>Páginas web.</li><li>Libros electrónicos y otros recursos.</li></ul><p>La sesión remite a la <a href="https://repositorio.autonomadeica.edu.pe/handle/20.500.14441/2155" target="_blank" rel="noopener">Guía práctica para el uso del estilo Vancouver de la Universidad Autónoma de Ica</a>.</p>`],
+["9. Formas de citar Vancouver",`<p>La diapositiva 21 presenta cinco modelos de ubicación del número de cita:</p><ol><li><b>Superíndice:</b> Flores⁴ refiere que… El número arábigo se ubica en la parte superior derecha del autor o de la idea.</li><li><b>Entre paréntesis:</b> Flores(⁴) refiere que…</li><li><b>Entre corchetes en superíndice:</b> Flores[⁴] refiere que…</li><li><b>Entre paréntesis al costado del apellido o idea:</b> Flores (4), refiere que…</li><li><b>Entre corchetes al costado del apellido o idea:</b> Flores[4], refiere que…</li></ol><div class="good">La diapositiva 22 indica que la Universidad Autónoma de Ica opta por el <b>Modelo 1</b> para trabajos académicos de pregrado y posgrado de Ciencias de la Salud. Por ello, el material indica su uso estricto en esos trabajos.</div>`],
+["10. Cita directa, indirecta e integral",`<div class="grid2"><div class="tile"><b>Cita directa</b><span>Reproduce textualmente las ideas del autor. La sesión indica que es breve cuando tiene menos de cinco líneas, se coloca entre comillas dobles y el superíndice va al final de la idea, antes del signo de puntuación.</span></div><div class="tile"><b>Cita indirecta</b><span>Paráfrasis: expresa con palabras propias las ideas del autor. No utiliza comillas. El superíndice va al final del texto y antes del signo de puntuación.</span></div><div class="tile"><b>Cita integral directa</b><span>El apellido del autor forma parte del texto. El número de cita aparece después del apellido y antes de la idea. Se reproduce literalmente.</span></div><div class="tile"><b>Cita integral indirecta</b><span>El autor forma parte de la oración y la idea se expresa con palabras propias, acompañada de la cita correspondiente.</span></div></div>`],
+["11. Citas directas menores y mayores de 40 palabras",`<p><b>Directa menor a 40 palabras:</b> el ejemplo de la diapositiva aparece entre comillas y lleva el número de cita al final: “Es necesario realizar un acompañamiento interdisciplinar al paciente con enfermedad terminal”⁴.</p><p><b>Cita directa larga (mayor a 40 palabras):</b> la diapositiva muestra el texto en un bloque separado, con sangría aproximada de 1 cm y la cita al final. La presentación visual no desarrolla más reglas de formato en esa diapositiva.</p><div class="warning">La diapositiva 23 describe una cita directa breve como menor a cinco líneas; la diapositiva 24 distingue las citas directas menores y mayores a 40 palabras. Conservamos ambas formulaciones tal como aparecen en el material.</div>`]
+],
+examples:[
+["Identifica el tipo de cita","De acuerdo a Sánchez¹, “el planeta es azul”.","Cita directa integral: el autor aparece en la redacción y se reproduce literalmente."],
+["Identifica el tipo de cita","De hecho, “el planeta es azul”¹.","Cita directa no integral: la frase literal aparece entre comillas y el número al final."],
+["Identifica el tipo de cita","“El planeta es azul” de acuerdo a Sánchez¹ y todo el universo…","Cita directa integral: se reproduce el texto y se menciona al autor en la oración."],
+["Identifica el tipo de cita","Los resultados de una investigación indican que el globo terráqueo es de color azulado¹.","Cita indirecta no integral: la idea se expresa con palabras propias."],
+["Identifica el tipo de cita","Los resultados de una investigación de Sánchez¹ indican que el globo terráqueo es de color azulado.","Cita indirecta integral: se menciona al autor dentro de la oración y se parafrasea."]
+],
+cards:[
+["¿Qué son las normas de redacción?","Principios y lineamientos que orientan la escritura académica o científica."],
+["¿Qué cuatro cualidades garantizan las normas?","Claridad, coherencia, cohesión, precisión y corrección gramatical; además, respeto por los derechos de autor."],
+["¿Qué sistema de cita usa APA?","Autor-fecha, por ejemplo (Ramírez, 2022)."],
+["¿Cómo ordena Vancouver sus referencias?","Las numera según el orden de aparición."],
+["¿Qué es plagio?","Presentar palabras, ideas o imágenes ajenas como propias sin dar crédito."],
+["¿Qué es autoplagio?","Presentar un trabajo propio previamente publicado como original."],
+["¿Cómo se evita el plagio?","Reconociendo las fuentes e incluyendo citas directas o indirectas."],
+["¿Qué debe llevar una cita directa según la sesión?","También el número de página donde está la cita."],
+["¿Qué es una cita?","Dar crédito a una idea, pensamiento o frase utilizada."],
+["¿Qué es una referencia?","Información que permite localizar la fuente utilizada."],
+["¿Qué modelo Vancouver eligió la UAI?","El Modelo 1, con número arábigo en superíndice."],
+["¿Qué caracteriza la cita indirecta?","Parafrasea la idea con palabras propias, sin comillas."],
+["¿Qué caracteriza la cita directa?","Reproduce textualmente las palabras del autor y utiliza comillas cuando es breve."],
+["¿Qué es una cita integral?","Aquella en la que el apellido del autor forma parte de la redacción."],
+["¿Qué fuentes se pueden utilizar?","Libros, artículos de revista, tesis, páginas web y libros electrónicos."]
+],
+quiz:[
+["¿Cuál es la finalidad de las normas de redacción?",["Garantizar claridad, coherencia, cohesión, precisión y corrección","Aumentar el número de páginas","Eliminar las fuentes","Evitar la investigación"],0,"La definición de la diapositiva 9 señala esas finalidades."],
+["¿Qué sistema utiliza autor-fecha?",["Vancouver","APA","Ambos","Ninguno"],1,"APA usa autor-fecha."],
+["¿Cómo aparecen las citas Vancouver?",["Apellido y año","Números entre corchetes o superíndices","Solo notas al pie","Título y editorial"],1,"Vancouver usa números."],
+["¿Qué es autoplagio?",["Copiar a otra persona","Presentar el propio trabajo publicado como original","Citar correctamente","Resumir una fuente"],1,"Es la definición de la diapositiva 13."],
+["¿Qué debe incluir una cita directa según la sesión?",["Solo el apellido","Número de página","Solo el título","Nada adicional"],1,"La diapositiva 14 pide incluir el número de página."],
+["¿Cuál es la función de la cita?",["Dar crédito a una idea o frase","Reemplazar la bibliografía","Aumentar el texto","Eliminar al autor"],0,"Citar es dar crédito."],
+["¿Qué contiene una referencia?",["Información para localizar la fuente","Opiniones del estudiante","Solo una palabra clave","La nota del curso"],0,"La referencia permite localizar el documento."],
+["¿Qué modelo Vancouver eligió la UAI para los trabajos señalados?",["Modelo 1","Modelo 2","Modelo 3","Modelo 5"],0,"La diapositiva 22 indica que la UAI optó por el Modelo 1."],
+["¿Qué distingue una cita indirecta?",["Usa comillas y copia literalmente","Expresa las ideas con palabras propias","No reconoce al autor","No lleva cita"],1,"La paráfrasis expresa la idea con palabras propias."],
+["¿Cuál es un tipo de fuente mencionado?",["Tesis","Solo redes sociales","Solo enciclopedias","Únicamente videos"],0,"La sesión menciona libros, artículos, tesis, páginas web y libros electrónicos."]
+],
+task:"En equipos de dos integrantes, seleccionar una o dos investigaciones del repositorio de la Universidad Autónoma de Ica. Identificar 12 ejemplos de citas e indicar a qué tipo pertenecen; detectar 10 citas incorrectamente elaboradas, explicar el error y proponer su corrección. Presentar los ejemplos indicando el tipo de cita y la fuente consultada.",
+questions:["¿Por qué una adecuada redacción académica es importante en Ciencias de la Salud?","¿Puede un trabajo con buenas ideas ser inadecuado si no utiliza APA o Vancouver? ¿Por qué?","¿Qué diferencia existe entre plagio y autoplagio?","¿Qué diferencia existe entre cita directa e indirecta?"]
+},
+8:{
+name:"Referencias bibliográficas",pages:29,objective:"Comprender la función y estructura de las referencias bibliográficas y aplicarlas correctamente en los estilos APA y Vancouver.",product:"Proyecto de investigación.",
+lessons:[
+["1. Definición de referencias bibliográficas",`<p>Son el conjunto de datos que permiten identificar y localizar las fuentes de información utilizadas en un trabajo académico, científico o de investigación.</p><p>Incluyen información como autor, año de publicación, título de la obra, editorial, revista, volumen, número, páginas y enlace electrónico cuando corresponda.</p>`],
+["2. Función de las referencias",`<p>Su función principal es reconocer el trabajo intelectual de otros autores y proporcionar al lector los elementos necesarios para consultar las fuentes originales utilizadas en la elaboración del documento.</p>`],
+["3. Importancia de las referencias",`<ol><li><b>Validez científica:</b> respaldan afirmaciones, teorías y resultados con investigaciones previas y fuentes confiables.</li><li><b>Evitan el plagio:</b> reconocen las ideas, datos y aportes de otros autores, respetando la propiedad intelectual.</li><li><b>Rastreo de fuentes:</b> facilitan la consulta y verificación de la información utilizada.</li></ol>`],
+["4. Elementos de una lista de referencias",`<div class="grid2"><div class="tile"><b>Autor</b><span>¿Quién es el responsable?</span></div><div class="tile"><b>Título</b><span>¿Cómo se denomina el trabajo?</span></div><div class="tile"><b>Fuente</b><span>¿Cómo puedo recuperar el trabajo?</span></div><div class="tile"><b>Año</b><span>¿Cuándo fue publicado?</span></div></div>`],
+["5. Diferencias APA y Vancouver",`<p>La sesión propone visualizar y comparar los ejemplos de ambas normas. El contraste general del curso es:</p><div class="tablewrap"><table><tr><th>Aspecto</th><th>Vancouver</th><th>APA</th></tr><tr><td>Identificación de la cita</td><td>Número.</td><td>Autor y año.</td></tr><tr><td>Orden de referencias</td><td>Orden de aparición.</td><td>Orden alfabético.</td></tr><tr><td>Ejemplo de la diapositiva 13</td><td>36. Navarrete VC, Flores DJ. La importancia… 6.ª ed. Lima: Alpha & Jega; 2022.</td><td>Navarrete, C. y Flores, D. (2022). La importancia… 6.ª ed. Alpha & Jega.</td></tr></table></div><p>La diapositiva señala que, a diferencia de APA, en Vancouver no se utiliza el conector “y” o “&” para mencionar al último autor; los autores se separan por comas.</p>`],
+["6. Referencia de libros en Vancouver según el manual UAI",`<p>La diapositiva 16 identifica los componentes:</p><ol><li>Número asignado a la cita.</li><li>Apellido e iniciales del nombre del autor o autores.</li><li>Título del libro.</li><li>Número de edición.</li><li>Lugar de publicación: editorial; año.</li></ol><div class="example"><b>Ejemplo de un autor:</b><br>7. Mendieta FH. Anemia: Causas, sintomatología y consecuencias. 4a ed. Ica: Navarrete; 2021.</div><div class="example"><b>Ejemplo de más de un autor:</b><br>8. Flores LH, Donayre D. La familia, el eje fundamental de las sociedades. 3a ed. Lima: Alpha & Jega; 2022.</div>`],
+["7. Libros electrónicos y la fecha de consulta",`<p>La diapositiva 17 muestra un ejemplo de referencia de libro electrónico con los elementos de recurso en Internet, lugar, editorial, año, fecha de consulta y disponibilidad en URL.</p><div class="example">10. Martínez HM, Ramos EF, Soldevilla GR. Estadística descriptiva e inferencial aplicada a las ciencias de la salud. [Internet]. Barranquilla: Altamira; 2019. [Consultado el 4 de abril de 2019]. Disponible en: www.ejemplo.com</div><p>La diapositiva plantea por qué no aparece la edición en ese ejemplo, pero no desarrolla una respuesta textual.</p>`],
+["8. Referencias de tesis",`<p>La diapositiva 18 presenta ejemplos de tesis:</p><div class="example">Amaury F. Factores de riesgo asociados al embarazo no planificado en adolescentes del distrito de Sunampe, Chincha-2022. [Tesis de Licenciatura en Obstetricia]. Ica: Universidad Autónoma de Ica; 2023. [Consultado el 27 de diciembre de 2022]. Disponible en: www.ejemplo.pe</div><div class="example">García J. Relación entre habilidades sociales y relaciones interpersonales en estudiantes de primaria de una institución educativa rural de Cajamarca, 2020. [Tesis de Licenciatura en Enfermería]. Huánuco: Universidad Nacional de Lamarcaca; 2021.</div><p>Se conservan los datos tal como aparecen en las diapositivas.</p>`],
+["9. Referencias de artículos científicos digitales",`<p>La sesión muestra un ejemplo de artículo digital e indica que el volumen corresponde a la cantidad de ediciones en las que la revista se ha publicado desde su primer año; el número corresponde a la edición de la revista (mensual, bimestral, trimestral, semestral, etc.).</p><div class="example">Castro J, Castro M, More V, Marcos J, Huamán E, Poa C, Alejos R. Automatic learning algorithm for troubleshooting in hydraulic machinery. Indonesian Journal of Electrical Engineering and Computer Science. [Internet]. 2023. [Consultado el 23 de agosto de 2022]; 29(1): 535-544. Disponible en: http://doi.org/10.11591/ijeecs.v29.i1.pp535-544</div><p>Enlace mostrado en la diapositiva: <a href="https://ijeecs.iaescore.com/index.php/IJEECS/article/view/26940" target="_blank" rel="noopener">artículo científico digital</a>.</p>`],
+["10. Referencias de páginas web",`<p>La diapositiva 21 presenta esta estructura para una página web con sede web:</p><div class="example"><b>Nombre del sitio web</b> [Internet]. Lugar de publicación: editor; fecha de publicación [fecha de última actualización; fecha de consulta]. Disponible en: URL.</div><div class="example">Universidad Autónoma de Ica [Internet]. Ica: UAI; 2023. [Consultado el 04 de abril de 2023]. Disponible en: https://autonomadeica.edu.pe/</div>`]
+],
+examples:[
+["Identifica el elemento","Navarrete VC, Flores DJ.","Autor: identifica a los responsables de la obra."],
+["Identifica el elemento","La importancia del núcleo familiar en el desarrollo de las habilidades sociales de la persona.","Título: denomina el trabajo."],
+["Identifica el elemento","Lima: Alpha & Jega; 2022.","Fuente y año: permiten recuperar e identificar la publicación."],
+["Corrige el orden Vancouver","Forma incorrecta: (36) Navarrete VC, Flores DJ. La importancia del núcleo familiar...","La diapositiva 14 indica como correcta la numeración 36. sin paréntesis, seguida de la referencia."],
+["Distingue APA y Vancouver","Navarrete, C. y Flores, D. (2022).","Ejemplo presentado en APA: autor y año en la referencia."],
+["Distingue APA y Vancouver","36. Navarrete VC, Flores DJ. La importancia del núcleo familiar...","Ejemplo Vancouver: número, apellidos e iniciales, título y datos editoriales."]
+],
+cards:[
+["¿Qué es una referencia bibliográfica?","Conjunto de datos que identifica y permite localizar fuentes utilizadas en un trabajo."],
+["¿Cuál es la función principal de una referencia?","Reconocer el trabajo intelectual y permitir consultar la fuente original."],
+["¿Qué tres razones explican su importancia?","Validez científica, evitar el plagio y permitir rastrear las fuentes originales."],
+["¿Cuáles son los cuatro elementos principales?","Autor, título, fuente y año."],
+["¿Cómo se ordenan las referencias Vancouver?","Por orden de aparición de las citas."],
+["¿Cómo se ordenan las referencias APA?","Alfabéticamente, según el sistema mostrado en las sesiones."],
+["¿Qué se coloca al inicio de una referencia de libro Vancouver?","El número asignado a la cita."],
+["¿Cómo se escriben autores en el ejemplo Vancouver UAI?","Apellido e inicial o iniciales del nombre; los autores se separan por comas."],
+["¿Qué datos editoriales siguen al título y edición?","Lugar de publicación: editorial; año."],
+["¿Qué significa [Internet] en los ejemplos?","Identifica que se trata de un recurso disponible en Internet."],
+["¿Qué indica el volumen de una revista según la sesión?","La cantidad de ediciones publicadas desde el primer año de la revista."],
+["¿Qué indica el número de una revista?","La edición correspondiente: mensual, bimestral, trimestral, semestral, etc."],
+["¿Qué datos aparecen en la referencia web de la diapositiva?","Nombre del sitio, [Internet], lugar, editor, fecha, consulta y URL."],
+["¿Qué dato se incluye en una referencia de tesis?","La identificación del tipo de tesis, institución, lugar y año."]
+],
+quiz:[
+["¿Qué permiten las referencias bibliográficas?",["Identificar y localizar fuentes","Sustituir el método científico","Eliminar las citas","Evitar la lectura"],0,"La definición de la diapositiva 9."],
+["¿Cuál es la función principal de las referencias?",["Reconocer autores y permitir consultar fuentes originales","Aumentar el tamaño del texto","Reemplazar conclusiones","Ordenar capítulos"],0,"La diapositiva 10."],
+["¿Cuál NO es una de las tres razones principales de importancia que presenta la sesión?",["Validez científica","Evitar el plagio","Rastrear fuentes","Aumentar el número de páginas"],3,"La diapositiva 11 enumera validez, evitar plagio y rastreo."],
+["¿Cuáles son los cuatro elementos de la lista de referencias?",["Autor, título, fuente y año","Autor, resumen, método y conclusión","Título, índice, anexo y año","Autor, curso, nota y fecha"],0,"Diapositiva 15."],
+["¿Qué se coloca al inicio de la referencia de libro Vancouver del ejemplo UAI?",["Número de cita","Nombre de la editorial","Año","URL"],0,"Diapositiva 16."],
+["¿Cómo separa Vancouver los autores según la comparación de la sesión?",["Con y","Con &","Con comas","Con punto y coma"],2,"La diapositiva 13 indica que no se usa y ni &, sino comas."],
+["¿Qué elemento corresponde a 29(1) en el ejemplo de artículo?",["Autor y título","Volumen y número","Editorial y ciudad","Fecha de consulta y URL"],1,"La diapositiva 19 explica volumen y número."],
+["¿Qué datos aparecen en el modelo de referencia web?",["Nombre web, [Internet], lugar, editor, fechas y URL","Solo autor y año","Solo URL","Título y número de páginas"],0,"Diapositiva 21."],
+["¿Qué representa el volumen según la presentación?",["Cantidad de ediciones publicadas desde el primer año","Número de autores","Número de páginas","Año de consulta"],0,"Definición incluida en la diapositiva 19."],
+["¿Qué facilita una referencia correctamente elaborada?",["Verificar y consultar la fuente original","Eliminar la metodología","Evitar citar dentro del texto","Cambiar el autor"],0,"Función y relevancia explicadas en las diapositivas 10 y 11."]
+],
+task:"Reconocer, en grupo, las citas y referencias en las fuentes propuestas, considerando el tema y resolviendo la consigna e indicaciones del docente. El producto académico general de la sesión es un proyecto de investigación.",
+questions:["¿Por qué un trabajo sin referencias puede perder confiabilidad?","¿Qué diferencia hay entre autor, título, fuente y año?","¿Qué datos exige el ejemplo Vancouver para un libro?","¿Qué información debe incluir la referencia de una página web?"]
+},
+9:{
+name:"Gestores bibliográficos",pages:24,objective:"Comprender la función y utilidad de los gestores bibliográficos en el desarrollo de trabajos académicos y de investigación.",product:"Proyecto de investigación.",
+lessons:[
+["1. ¿Qué es un gestor bibliográfico?",`<p>Según Rodríguez (2008), los gestores bibliográficos facilitan la recolección, manejo, organización y presentación de referencias bibliográficas de diferentes clases de documentos.</p><p>Ayudan a organizar referencias, artículos científicos y documentos académicos para elaborar trabajos de investigación.</p>`],
+["2. ¿Para qué sirve un gestor bibliográfico?",`<ul><li>Almacenar referencias bibliográficas y sus textos completos.</li><li>Gestionar y organizar referencias bibliográficas.</li><li>Anotar, subrayar y trabajar con el texto completo de las referencias.</li><li>Buscar y recuperar referencias bibliográficas.</li><li>Incorporar citas y referencias a los textos de trabajos académicos.</li></ul>`],
+["3. Almacenamiento e importación de referencias",`<p>Los gestores permiten guardar y organizar referencias de forma automática, facilitando el acceso y la gestión de información académica.</p><b>Fuentes de importación que señala la sesión:</b><ul><li>Catálogos de bibliotecas.</li><li>Bases de datos científicas: Scopus, Web of Science y PubMed.</li><li>Otros gestores bibliográficos.</li><li>Ingreso manual de referencias.</li></ul>`],
+["4. Funcionalidades adicionales",`<ul><li>Vinculan referencias con el texto completo de los documentos.</li><li>Permiten almacenar archivos PDF en una biblioteca personal.</li><li>Facilitan la edición, anotación y subrayado de documentos.</li><li>Integran la referencia bibliográfica con el documento asociado.</li></ul>`],
+["5. Buscar y recuperar referencias",`<p>Los gestores permiten localizar referencias y documentos almacenados de forma eficiente.</p><ul><li><b>Carpetas o colecciones:</b> navegación por categorías organizadas.</li><li><b>Filtros e índices:</b> autor, título, palabra clave, etiquetas y año de publicación.</li><li><b>Búsqueda avanzada:</b> consulta en campos específicos de las referencias.</li><li><b>Búsqueda en documentos:</b> localiza palabras o frases dentro de archivos PDF y anotaciones.</li></ul>`],
+["6. Comparación entre Zotero y Mendeley",`<div class="tablewrap"><table><tr><th>Característica</th><th>Zotero</th><th>Mendeley</th></tr><tr><td>Costo</td><td>Gratuito y de código abierto.</td><td>Gratuito con opciones premium.</td></tr><tr><td>Código abierto</td><td>Sí.</td><td>No.</td></tr><tr><td>Gestión de referencias</td><td>Excelente.</td><td>Excelente.</td></tr><tr><td>Captura desde la web</td><td>Muy potente (Zotero Connector).</td><td>Buena.</td></tr><tr><td>Gestión de PDF</td><td>Permite anotaciones y organización.</td><td>Permite anotaciones y organización.</td></tr><tr><td>Almacenamiento en la nube</td><td>300 MB gratis.</td><td>2 GB gratis.</td></tr><tr><td>Colaboración en grupos</td><td>Sí.</td><td>Sí.</td></tr><tr><td>Integración con Word</td><td>Sí.</td><td>Sí.</td></tr><tr><td>Dependencia</td><td>Comunidad académica.</td><td>Propiedad de Elsevier.</td></tr><tr><td>Recomendado para</td><td>Investigación académica y flexibilidad.</td><td>Usuarios que buscan simplicidad.</td></tr></table></div><div class="warning">Los costos y capacidades de almacenamiento corresponden a la comparación presentada en el PDF (2026); pueden cambiar con el tiempo.</div>`],
+["7. Instalación de Zotero: alcance del material",`<p>La diapositiva 8 incluye la instalación del gestor bibliográfico Zotero como uno de los contenidos conceptuales de la sesión. Sin embargo, las diapositivas siguientes desarrollan definición, funciones, almacenamiento, búsqueda y comparación; no presentan una secuencia detallada de instalación paso a paso.</p><div class="warning">Para no atribuir al docente instrucciones que no aparecen en el PDF, esta sección identifica el tema anunciado, pero no inventa pasos de instalación. Si deseas, podemos elaborar una guía práctica adicional separada del contenido original.</div>`]
+],
+examples:[
+["Identifica la función","Guardar artículos científicos y referencias en una biblioteca.","Almacenar y organizar referencias bibliográficas."],
+["Identifica la función","Encontrar una referencia por autor, título, palabra clave o año.","Buscar y recuperar referencias mediante filtros e índices."],
+["Identifica la función","Resaltar y escribir comentarios en un PDF guardado.","Anotar y subrayar el texto completo."],
+["Compara Zotero y Mendeley","Zotero: 300 MB gratis. Mendeley: 2 GB gratis.","Dato de almacenamiento en nube según la tabla comparativa de la sesión."],
+["Compara Zotero y Mendeley","Zotero Connector: muy potente. Mendeley: buena captura web.","Dato de captura desde la web según la tabla de la diapositiva 15."]
+],
+cards:[
+["¿Qué es un gestor bibliográfico según la sesión?","Herramienta que facilita recolectar, manejar, organizar y presentar referencias bibliográficas."],
+["¿Qué cinco funciones principales enumera la diapositiva 10?","Almacenar, gestionar y organizar, anotar y subrayar, buscar y recuperar, e incorporar citas y referencias."],
+["¿Qué fuentes permiten importar referencias?","Catálogos de bibliotecas, bases de datos científicas, otros gestores e ingreso manual."],
+["¿Qué bases de datos científicas se mencionan?","Scopus, Web of Science y PubMed."],
+["¿Qué permite hacer con archivos PDF?","Almacenarlos en biblioteca personal, editarlos, anotarlos y subrayarlos."],
+["¿Cómo se pueden buscar referencias?","Por carpetas o colecciones, filtros e índices, búsqueda avanzada y búsqueda dentro de documentos."],
+["¿Qué filtros menciona la sesión?","Autor, título, palabra clave, etiquetas y año de publicación."],
+["¿Zotero es de código abierto según la tabla?","Sí; la tabla lo describe como gratuito y de código abierto."],
+["¿Mendeley es de código abierto según la tabla?","No; la tabla lo presenta como gratuito con opciones premium y no de código abierto."],
+["¿Qué herramienta de captura web destaca Zotero?","Zotero Connector."],
+["¿Cuánto almacenamiento gratuito en nube compara el PDF?","Zotero: 300 MB; Mendeley: 2 GB."],
+["¿Qué integración con procesador de texto indica la tabla?","Ambos se integran con Word."],
+["¿A quién recomienda Zotero la tabla?","Para investigación académica y flexibilidad."],
+["¿A quién recomienda Mendeley la tabla?","A usuarios que buscan simplicidad."]
+],
+quiz:[
+["¿Qué facilitan los gestores bibliográficos según Rodríguez?",["Recolección, manejo, organización y presentación de referencias","La redacción automática de resultados","La aplicación de encuestas","El análisis estadístico"],0,"Definición de la diapositiva 9."],
+["¿Cuál es una función principal?",["Almacenar referencias y textos completos","Eliminar artículos","Reemplazar al investigador","Evitar el uso de citas"],0,"Diapositiva 10."],
+["¿Cuál es una fuente de importación?",["Scopus","Redes sociales solamente","Mensajería instantánea","Procesador de texto"],0,"La sesión menciona Scopus, Web of Science y PubMed."],
+["¿Qué funcionalidad adicional se menciona?",["Almacenar PDF en una biblioteca personal","Crear hipótesis automáticamente","Aplicar encuestas","Calcular muestras"],0,"Diapositiva 12."],
+["¿Cuál es un criterio de búsqueda?",["Año de publicación","Color de la portada","Tamaño de pantalla","Nombre del curso"],0,"Diapositiva 14."],
+["¿Qué herramienta de captura web destaca Zotero?",["Zotero Connector","Mendeley Cite","PubMed Reader","Word Online"],0,"Tabla comparativa de la diapositiva 15."],
+["¿Cuál aparece como almacenamiento gratuito en la nube de Zotero en la tabla?",["300 MB","2 GB","5 GB","Ilimitado"],0,"Dato de la diapositiva 15."],
+["¿Cuál aparece como almacenamiento gratuito en la nube de Mendeley?",["300 MB","2 GB","5 GB","Ilimitado"],1,"Dato de la diapositiva 15."],
+["¿Qué integración con Word indica el PDF?",["Solo Zotero","Solo Mendeley","Ambos","Ninguno"],2,"La tabla señala Sí para ambos."],
+["¿Qué recomienda la tabla para usuarios que buscan simplicidad?",["Zotero","Mendeley","Ambos por igual","Ninguno"],1,"La tabla recomienda Mendeley para usuarios que buscan simplicidad."]
+],
+task:"Elabora un análisis crítico sobre los gestores bibliográficos e incluye un cuadro comparativo que refleje ventajas y desventajas. La actividad formativa de la sesión también solicita desarrollar la descripción de la realidad problemática y las bases teóricas de una monografía sobre gestores bibliográficos, considerando definición, importancia, características y dimensiones de las variables de estudio, según corresponda.",
+questions:["¿Qué función cumplen los gestores bibliográficos en una investigación académica?","¿Qué ventajas obtuvo María al usar un gestor bibliográfico?","¿Por qué es importante citar correctamente las fuentes?","¿Qué diferencias presenta la tabla entre Zotero y Mendeley?"]
+}
+};
+let session=6,module='home',cardIndex=0,cardRevealed=false,quizAnswers={},quizSubmitted=false,exampleIndex=0,exampleAnswer='',exampleChecked=false,progress=JSON.parse(localStorage.getItem('studyAI789')||'{}');
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function save(){localStorage.setItem('studyAI789',JSON.stringify(progress))}
+function setSession(n){session=Number(n);module='home';cardIndex=0;cardRevealed=false;quizAnswers={};quizSubmitted=false;exampleIndex=0;exampleChecked=false;render()}
+function setModule(m){module=m;render()}
+document.querySelectorAll('[data-session]').forEach(b=>b.addEventListener('click',()=>setSession(b.dataset.session)));
+$('#modulebar').addEventListener('click',e=>{const b=e.target.closest('[data-module]');if(b)setModule(b.dataset.module)});
+function title(){let s=S[session];$('#pageTitle').textContent=`Sesión ${String(session).padStart(2,'0')} · ${s.name}`;$('#pageSub').textContent=({home:'Resumen y objetivos de aprendizaje.',lessons:'Desarrollo teórico organizado a partir de las diapositivas.',examples:'Ejemplos guiados y ejercicios de aplicación.',cards:'Recuperación activa de conceptos esenciales.',quiz:'Comprueba tu comprensión con preguntas objetivas.',assignment:'Consigna académica y espacio para elaborar tu trabajo.',progress:'Registro de tus actividades y resultados.'})[module];$('#sessionTag').textContent=s.pages+' PÁGINAS';document.querySelectorAll('[data-session]').forEach(b=>b.classList.toggle('active',Number(b.dataset.session)===session));document.querySelectorAll('[data-module]').forEach(b=>b.classList.toggle('active',b.dataset.module===module))}
+function home(){let s=S[session];return `<div class="panel"><span class="kicker">SESIÓN ${session} · METODOLOGÍA DE LA INVESTIGACIÓN</span><h3 class="mt-3">${esc(s.name)}</h3><p><b>Logro de aprendizaje:</b> ${s.objective}</p><p><b>Producto académico:</b> ${s.product}</p><div class="callout"><b>Cómo estudiar esta sesión</b><ol><li>Lee las lecciones completas.</li><li>Revisa los ejemplos de las diapositivas.</li><li>Practica con las actividades.</li><li>Memoriza con flashcards.</li><li>Rinde el examen y revisa tus errores.</li></ol></div><div class="grid3"><div class="tile"><b>${s.lessons.length}</b><span>Bloques teóricos</span></div><div class="tile"><b>${s.cards.length}</b><span>Flashcards</span></div><div class="tile"><b>${s.quiz.length}</b><span>Preguntas de examen</span></div></div><button class="primary" style="margin-top:15px" data-go="lessons">Comenzar lecciones →</button></div><div class="panel"><h3>Material de referencia</h3><p>El contenido sigue el orden temático de la presentación original. Los ejemplos y datos se conservan según el PDF; cuando una diapositiva contiene información visual no desarrollada en texto, se indica esa limitación.</p><p class="small muted">Fuente: ${session===7?'SEMANA07(3).pdf':session===8?'SESION8(1).pdf':'SESION9(1).pdf'} · ${s.pages} páginas.</p></div>`}
+function lessons(){return `<div class="panel"><h3>Lecciones completas</h3><p class="muted">Abre cada apartado. Estudia en orden y toma nota de los conceptos clave.</p>${S[session].lessons.map((l,i)=>`<details class="lesson" ${i===0?'open':''}><summary>${esc(l[0])}</summary><div class="body">${l[1]}</div></details>`).join('')}</div>`}
+function examples(){let ex=S[session].examples;let x=ex[exampleIndex];return `<div class="panel"><span class="kicker">EJERCICIO ${exampleIndex+1} DE ${ex.length}</span><h3>${esc(x[0])}</h3><div class="example">${esc(x[1])}</div>${session===7?`<p><b>Selecciona el tipo de cita:</b></p>${['Cita directa integral','Cita directa no integral','Cita indirecta integral','Cita indirecta no integral'].map(v=>`<label class="option"><input type="radio" name="exanswer" value="${esc(v)}" ${exampleAnswer===v?'checked':''}> ${v}</label>`).join('')}`:`<p><b>Explica o identifica el elemento:</b></p><textarea id="exampleText" rows="3" placeholder="Escribe tu respuesta...">${esc(exampleAnswer)}</textarea>`}<button class="primary" id="checkExample">Comprobar</button>${exampleChecked?`<div class="feedback"><b>Orientación:</b> ${esc(x[2])}</div>`:''}<div class="row" style="margin-top:12px"><button class="secondary" id="prevExample" ${exampleIndex===0?'disabled':''}>Anterior</button><button class="secondary" id="nextExample" ${exampleIndex===ex.length-1?'disabled':''}>Siguiente</button></div></div><div class="panel"><h3>Actividad de aplicación de la sesión</h3><p>${esc(S[session].task)}</p><textarea id="taskDraft" rows="5" placeholder="Escribe tus hallazgos, ejemplos o borrador aquí...">${esc(progress[session]?.draft||'')}</textarea><button class="secondary" id="saveDraft">Guardar borrador en este navegador</button></div>`}
+function cards(){let arr=S[session].cards,c=arr[cardIndex%arr.length];return `<div class="panel"><div class="row between"><span class="kicker">TARJETA ${cardIndex+1} DE ${arr.length}</span><span class="small muted">Recordadas: ${progress[session]?.known||0} · Repasar: ${progress[session]?.review||0}</span></div><div class="flash" style="margin:14px 0"><span class="pill">PREGUNTA</span><div class="q">${esc(c[0])}</div>${cardRevealed?`<hr style="width:70%;border:0;border-top:1px solid var(--line)"><span class="pill">RESPUESTA</span><div class="a">${esc(c[1])}</div>`:'<p class="muted">Intenta responder antes de revelar.</p>'}</div>${cardRevealed?`<div class="row"><button class="primary" id="knownCard">La recordé</button><button class="secondary" id="reviewCard">Necesito repasar</button></div>`:`<button class="primary" id="revealCard">Mostrar respuesta</button>`}<div class="row" style="margin-top:12px"><button class="secondary" id="prevCard">← Anterior</button><button class="secondary" id="nextCard">Siguiente →</button></div></div>`}
+function quiz(){let s=S[session],n=s.quiz.length,score=s.quiz.filter((q,i)=>quizAnswers[i]===q[2]).length;return `<div class="panel"><div class="row between"><span class="kicker">EXAMEN · SESIÓN ${session}</span><b>${Object.keys(quizAnswers).length}/${n} respondidas</b></div><div class="progress" style="margin:10px 0 15px"><span style="width:${Object.keys(quizAnswers).length/n*100}%"></span></div>${s.quiz.map((q,i)=>`<div style="padding:12px 0;border-bottom:1px solid var(--line)"><b>${i+1}. ${esc(q[0])}</b>${q[1].map((v,j)=>`<label class="option"><input type="radio" name="q${i}" data-q="${i}" value="${j}" ${quizAnswers[i]===j?'checked':''} ${quizSubmitted?'disabled':''}> ${String.fromCharCode(65+j)}. ${esc(v)}</label>`).join('')}${quizSubmitted?`<div class="feedback"><b style="color:${quizAnswers[i]===q[2]?'var(--green)':'var(--red)'}">${quizAnswers[i]===q[2]?'Correcto':'Incorrecto'}</b><br>Respuesta: ${esc(q[1][q[2]])}<br>${esc(q[3])}</div>`:''}</div>`).join('')}${quizSubmitted?`<div class="callout" style="text-align:center"><div style="font-size:30px;font-weight:800">${score}/${n}</div><b>${Math.round(score/n*100)}% de aciertos</b><p>${score/n>=.8?'Buen dominio de los contenidos evaluados.': 'Repasa las respuestas incorrectas y vuelve a intentarlo.'}</p></div><button class="secondary" id="retryQuiz">Repetir examen</button>`:`<button class="primary" id="submitQuiz" style="margin-top:14px" ${Object.keys(quizAnswers).length!==n?'disabled':''}>Entregar y calificar</button>`}</div>`}
+function assignment(){return `<div class="panel"><span class="kicker">PRODUCTO ACADÉMICO</span><h3>Trabajo de la sesión ${session}</h3><p>${esc(S[session].task)}</p><div class="callout"><b>Preguntas de reflexión del docente</b><ol>${S[session].questions.map(q=>`<li>${esc(q)}</li>`).join('')}</ol></div><h4>Mi desarrollo / borrador</h4><textarea id="assignmentDraft" rows="9" placeholder="Desarrolla aquí tu trabajo...">${esc(progress[session]?.assignment||'')}</textarea><button class="primary" id="saveAssignment" style="margin-top:10px">Guardar trabajo en este navegador</button><p class="small muted">El borrador se guarda localmente en este navegador. No se envía automáticamente al docente ni a ChatGPT.</p></div>`}
+function prog(){let p=progress[session]||{};let score=p.score;return `<div class="panel"><h3>Mi progreso · Sesión ${session}</h3><div class="grid2"><div class="tile"><b>${p.known||0}</b><span>Flashcards recordadas</span></div><div class="tile"><b>${p.review||0}</b><span>Flashcards para repasar</span></div><div class="tile"><b>${score===undefined?'—':score+'/'+S[session].quiz.length}</b><span>Último examen</span></div><div class="tile"><b>${score===undefined?'—':Math.round(score/S[session].quiz.length*100)+'%'}</b><span>Resultado</span></div></div><h4>Contenido que debes dominar</h4><ul>${S[session].lessons.map(l=>`<li>${esc(l[0])}</li>`).join('')}</ul><p class="small muted">El registro se conserva en el almacenamiento local de este navegador. Si borras los datos del sitio o utilizas otro navegador, el progreso puede perderse.</p><button class="secondary" id="clearProgress">Reiniciar progreso de esta sesión</button></div>`}
+function render(){title();let c=$('#content');c.innerHTML=({home,lessons,examples,cards,quiz,assignment,progress:prog})[module]();bind(c)}
+function bind(c){
+c.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>setModule(b.dataset.go));
+let b;
+if(b=c.querySelector('#revealCard'))b.onclick=()=>{cardRevealed=true;render()};
+if(b=c.querySelector('#nextCard'))b.onclick=()=>{cardIndex=(cardIndex+1)%S[session].cards.length;cardRevealed=false;render()};
+if(b=c.querySelector('#prevCard'))b.onclick=()=>{cardIndex=(cardIndex-1+S[session].cards.length)%S[session].cards.length;cardRevealed=false;render()};
+function rateCard(which){let p=progress[session]||{};p[which]=(p[which]||0)+1;progress[session]=p;save();cardIndex=(cardIndex+1)%S[session].cards.length;cardRevealed=false;render()}
+if(b=c.querySelector('#knownCard'))b.onclick=()=>rateCard('known');
+if(b=c.querySelector('#reviewCard'))b.onclick=()=>rateCard('review');
+c.querySelectorAll('[data-q]').forEach(r=>r.onchange=()=>{quizAnswers[Number(r.dataset.q)]=Number(r.value);render()});
+if(b=c.querySelector('#submitQuiz'))b.onclick=()=>{quizSubmitted=true;let score=S[session].quiz.filter((q,i)=>quizAnswers[i]===q[2]).length;let p=progress[session]||{};p.score=score;progress[session]=p;save();render()};
+if(b=c.querySelector('#retryQuiz'))b.onclick=()=>{quizAnswers={};quizSubmitted=false;render()};
+if(b=c.querySelector('#checkExample'))b.onclick=()=>{if(session===7)exampleAnswer=c.querySelector('input[name="exanswer"]:checked')?.value||'';else exampleAnswer=c.querySelector('#exampleText')?.value||'';exampleChecked=true;render()};
+if(b=c.querySelector('#nextExample'))b.onclick=()=>{exampleIndex++;exampleAnswer='';exampleChecked=false;render()};
+if(b=c.querySelector('#prevExample'))b.onclick=()=>{exampleIndex--;exampleAnswer='';exampleChecked=false;render()};
+if(b=c.querySelector('#saveDraft'))b.onclick=()=>{let p=progress[session]||{};p.draft=c.querySelector('#taskDraft').value;progress[session]=p;save();b.textContent='Borrador guardado ✓'};
+if(b=c.querySelector('#saveAssignment'))b.onclick=()=>{let p=progress[session]||{};p.assignment=c.querySelector('#assignmentDraft').value;progress[session]=p;save();b.textContent='Trabajo guardado ✓'};
+if(b=c.querySelector('#clearProgress'))b.onclick=()=>{if(confirm('¿Reiniciar los datos de progreso de esta sesión?')){delete progress[session];save();render()}};
+}
+render();
+</script>
+</body>
+</html>
